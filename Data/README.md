@@ -18,7 +18,7 @@ This document describes the relational model used for the Blinkit dark-store sto
 ### dark_stores
 - `dark_store_id`: store identifier (primary key)
 - `store_name`: descriptive store name
-- `locality`: locality / catchment
+- `locality`: locality/catchment
 - `city`: city name
 
 ### products
@@ -57,7 +57,7 @@ This document describes the relational model used for the Blinkit dark-store sto
 1. **Snapshot observations are not distinct events.** Count `inventory_snapshots` rows where `is_stockout = 'TRUE'` for snapshot-level stock-out observations.
 2. **Event durations belong to `stockout_events`.** Use `duration_hours_observed` for outage-duration reporting.
 3. **Avoid fact-table fan-out.** Aggregate each fact table to the required key before joining multiple facts.
-4. **Capacity utilization above 100% is a data-quality signal.** Validate unit definitions and capacity baselines before interpreting it as physical occupancy.
+4. **Capacity utilisation above 100% is a data-quality signal.** Validate unit definitions and capacity baselines before interpreting it as physical occupancy.
 5. **Replenishment request cadence is not delivery lead time.** The interval between `requested_at` values measures request frequency, not supplier fulfilment duration.
 6. **Demand analysis needs an explicit relationship.** The documented `order_items` fields do not include an order timestamp, so time-window analysis requires a related order header/date table.
 
