@@ -18,16 +18,27 @@ An end-to-end portfolio project combining **Power BI dashboarding**, **MySQL ana
 | SQL deliverable | Four stakeholder-question scripts for MySQL 8.0 |
 | Primary themes | Stock-out concentration, SKU risk, category performance, replenishment, capacity |
 
+## Dashboard preview
+
+The report has two pages. Select either image to view it at full size.
+
+### 1. Dark Store & SKU Intelligence
+
+![Dark Store & SKU Intelligence](Screenshots/01-dark-store-sku-intelligence.png)
+
+This page looks at stock-out activity across stores and products, including location, monthly trends, hourly patterns, stock-out duration, and replenishment.
+
+### 2. SKU & Category Intelligence
+
+![SKU & Category Intelligence](Screenshots/02-sku-category-intelligence.png)
+
+This page compares stock-out duration and observation volume across product categories, along with category contribution and replenishment duration.
+
 ## Project deliverables
 
 ### 1. Interactive Power BI dashboard
 
 **[Open or download the Power BI report (.pbix)](PowerBI/DARK_STORE_OPERATIONS_INTELLIGENCE_Dashboard.pbix)**
-
-The report contains two pages:
-
-- **Dark Store & SKU Intelligence** — store-level stock-out observations, geographic distribution, daily/monthly trends, hourly patterns, outage duration by store and product, stock-out days, and replenishment duration.
-- **SKU & Category Intelligence** — average stock-out duration by category, category-level observation volumes, category contribution, and average replenishment duration by store.
 
 The PBIX is the interactive deliverable. Open it in Power BI Desktop to inspect visuals, filters, measures, and the semantic model.
 
@@ -95,6 +106,9 @@ Important distinctions:
 │   └── README.md
 ├── Report/
 │   └── Blinkit_Dark_Store_Operations_Report.pdf
+├── Screenshots/
+│   ├── 01-dark-store-sku-intelligence.png
+│   └── 02-sku-category-intelligence.png
 ├── SQL/
 │   ├── SQ1_highest_store_stockouts.sql
 │   ├── SQ2_frequently_stocked_out_skus.sql
@@ -109,7 +123,6 @@ Important distinctions:
 - The SQL scripts are documented against the schema in [Data/README.md](Data/README.md). Run them against a database with matching table and column names before treating their results as independently reproduced.
 - The SQL scripts have not been represented as independently executed or validated against a publicly available database dump.
 - Dashboard visuals and measures may use model-specific transformations. Review the PBIX model and measure definitions when reconciling results with SQL output.
-- Screenshots are not currently committed in this repository; the PBIX remains the source of the dashboard views.
 
 ## Tools
 
