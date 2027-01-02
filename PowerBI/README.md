@@ -1,26 +1,24 @@
-# Power BI Dashboard
+# Power BI dashboard
 
-## Main report
+The Power BI report is saved here:
 
 [DARK_STORE_OPERATIONS_INTELLIGENCE_Dashboard.pbix](DARK_STORE_OPERATIONS_INTELLIGENCE_Dashboard.pbix)
 
-The PBIX contains the interactive two-page **Dark Store Operations Intelligence** report:
+It has two report pages:
 
-1. **Dark Store & SKU Intelligence** — store distribution, time trends, hourly stock-out events, outage duration, SKU-level duration and stock-out days, and replenishment duration.
-2. **SKU & Category Intelligence** — average stock-out duration by category, stock-out observations by category, stock-out contribution, and average replenishment duration by store.
+1. **Dark Store & SKU Intelligence** – store-level stock-out observations, location view, trends by date and hour, stock-out duration by store and product, stock-out days, and replenishment duration.
+2. **SKU & Category Intelligence** – category comparisons, average stock-out duration, stock-out observations, and replenishment duration by store.
 
-## Open the report
+## Opening the report
 
-1. Download the PBIX file from this folder.
-2. Open it with Power BI Desktop.
-3. If Power BI requests a data-source or privacy-level setting, review it before applying any changes.
-4. Use the page tabs at the bottom to switch between the two report pages.
-5. Inspect the model and measures in Model view / Data view as required.
+Download the PBIX file and open it in Power BI Desktop. Use the page tabs at the bottom of the report to move between the two pages.
 
-## Model notes
+## About the data model
 
-The model includes store, product, inventory, stock-out, order, and replenishment entities. The intended analytical grains differ: inventory snapshots are periodic observations, stock-out events are incidents, and replenishments are requests. Keep those grains separate when validating measures or recreating the analysis in SQL.
+The model contains tables for stores, products, inventory snapshots, stock-out events, orders and replenishment requests. These tables do not all represent the same level of detail. For example, an inventory snapshot is a point-in-time record, while a stock-out event represents an event. Keep that difference in mind when creating or checking measures.
 
-## Portfolio note
+The source dataset is not included in this repository, so refreshing the report may require access to the original data or a matching replacement.
 
-The PBIX is the interactive report deliverable. The repository does not currently include the raw source dataset, so another analyst will need a compatible dataset to independently refresh or reproduce the model. Screenshots can be added under a top-level `Screenshots/` directory for quick preview without opening Power BI.
+## Screenshots
+
+Dashboard screenshots will be added in a `Screenshots/` folder at the repository root. They are intended as quick previews; the PBIX file is the interactive report.
