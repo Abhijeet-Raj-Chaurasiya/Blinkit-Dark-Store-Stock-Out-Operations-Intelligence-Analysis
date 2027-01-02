@@ -1,121 +1,68 @@
-# Blinkit Dark Store Stock-Out & Operations Intelligence
+# Blinkit Dark Store Operations Intelligence
 
-An end-to-end portfolio project combining **Power BI dashboarding**, **MySQL analysis**, and operational recommendations to investigate stock-out patterns across a 12-store Kolkata dark-store network.
+I built this project to look at stock-outs and replenishment across a sample network of 12 dark stores in Kolkata. I used Power BI to explore the data and MySQL to write queries around the main operational questions.
 
-[![Power BI](https://img.shields.io/badge/Power_BI-Dashboard-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](PowerBI/DARK_STORE_OPERATIONS_INTELLIGENCE_Dashboard.pbix)
-[![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](SQL/)
-[![Project](https://img.shields.io/badge/Portfolio_Project-Operations_Analytics-087F5B?style=for-the-badge)](#project-deliverables)
+The aim was to understand where stock-outs happen most often, which products and categories stand out, and how replenishment patterns differ between stores.
 
-## Project at a glance
+## Dashboard
 
-| Area | Scope |
+[**Download the Power BI dashboard**](PowerBI/DARK_STORE_OPERATIONS_INTELLIGENCE_Dashboard.pbix)
+
+The report has two pages:
+
+- **Dark Store & SKU Intelligence** – compares stores, shows when stock-out events occur, and looks at stock-out duration and product-level patterns.
+- **SKU & Category Intelligence** – compares categories by stock-out duration and observations, with a view of replenishment duration by store.
+
+Open the PBIX file in Power BI Desktop to use the report and explore the filters and model.
+
+## What I looked at
+
+The project focuses on a few practical questions:
+
+1. Which stores have the most stock-out observations?
+2. At what hours do stock-out events occur most often?
+3. Which products appear most frequently in the stock-out analysis?
+4. Which categories have higher stock-out counts or longer durations?
+5. How do replenishment request intervals vary?
+6. Are the inventory and capacity measures consistent enough to support operational decisions?
+
+## SQL files
+
+I added four SQL scripts for the main parts of the analysis:
+
+| File | What it looks at |
 |---|---|
-| Business domain | Quick commerce / dark-store operations |
-| Geography | Kolkata, India |
-| Network | 12 dark stores |
-| Analysis window | 1 March 2026 – 28 June 2026 |
-| BI deliverable | Two-page interactive Power BI report |
-| SQL deliverable | Four stakeholder-question scripts for MySQL 8.0 |
-| Primary themes | Stock-out concentration, SKU risk, category performance, replenishment, capacity |
+| [SQ1 – Store stock-outs](SQL/SQ1_highest_store_stockouts.sql) | Stock-out patterns across stores |
+| [SQ2 – Frequently stocked-out SKUs](SQL/SQ2_frequently_stocked_out_skus.sql) | Products with repeated stock-out observations and replenishment timing |
+| [SQ3 – Category stock-outs](SQL/SQ3_category_stockouts.sql) | Differences between product categories |
+| [SQ4 – Inventory health](SQL/SQ4_healthy_inventory_stores.sql) | Store-level inventory indicators and capacity checks |
 
-## Project deliverables
+## A few things that stood out
 
-### 1. Interactive Power BI dashboard
+In the current dashboard, New Town, Jadavpur and Rajarhat are among the stores with higher stock-out observations. Dairy and Fresh Produce also stand out in the category views. Some products, including Mother Dairy Toned Milk 500ml, Apple Royal Gala 4 pcs and Green Chilli 100g, appear prominently in the product-level charts.
 
-**[Open or download the Power BI report (.pbix)](PowerBI/DARK_STORE_OPERATIONS_INTELLIGENCE_Dashboard.pbix)**
+The dashboard also shows some utilisation values above 100%. I would want to check the capacity fields and their units before drawing conclusions from those numbers.
 
-The report contains two pages:
+These are observations from this project's data, not proof of what causes stock-outs. They are useful starting points for further investigation.
 
-- **Dark Store & SKU Intelligence** — store-level stock-out observations, geographic distribution, daily/monthly trends, hourly patterns, outage duration by store and product, stock-out days, and replenishment duration.
-- **SKU & Category Intelligence** — average stock-out duration by category, category-level observation volumes, category contribution, and average replenishment duration by store.
+## Project files
 
-The PBIX is the interactive deliverable. Open it in Power BI Desktop to inspect visuals, filters, measures, and the semantic model.
+- [Power BI report](PowerBI/DARK_STORE_OPERATIONS_INTELLIGENCE_Dashboard.pbix)
+- [Power BI notes](PowerBI/README.md)
+- [Data dictionary and model notes](Data/README.md)
+- [Project report (PDF)](Report/Blinkit_Dark_Store_Operations_Report.pdf)
+- [SQL scripts](SQL/)
 
-### 2. SQL analysis
+## Notes and limitations
 
-| Script | Stakeholder question | Main techniques |
-|---|---|---|
-| [SQ1 — Store stock-outs](SQL/SQ1_highest_store_stockouts.sql) | Where and when are stock-outs concentrated? | CTEs, window aggregation, date/time grouping |
-| [SQ2 — SKU risk](SQL/SQ2_frequently_stocked_out_skus.sql) | Which SKUs repeatedly stock out, and how frequently are replenishments requested? | Aggregation, `LAG()`, timestamp intervals |
-| [SQ3 — Category analysis](SQL/SQ3_category_stockouts.sql) | Which categories contribute most to stock-out observations and outage duration? | Conditional dimensions, aggregation, contribution share |
-| [SQ4 — Store benchmarking](SQL/SQ4_healthy_inventory_stores.sql) | Which stores have healthier inventory indicators, and where are capacity metrics anomalous? | CTEs, independent fact aggregation, data-quality audit |
+The repository contains the PBIX, SQL scripts and supporting documentation, but it does not include the raw source dataset. The SQL files are written against the table and column names described in [Data/README.md](Data/README.md); they need to be run against a matching database to verify the results.
 
-### 3. Supporting documentation
+I have not claimed that the SQL scripts were independently run against a public copy of the data. Also, inventory snapshots, stock-out events and replenishment requests represent different types of records, so their counts should not be compared or joined without checking the level of detail first.
 
-- [Data model and data dictionary](Data/README.md)
-- [Executive report (PDF)](Report/Blinkit_Dark_Store_Operations_Report.pdf)
-- [Power BI report notes](PowerBI/README.md)
+## Tools used
 
-## Business questions addressed
-
-1. Which dark stores account for the largest share of stock-out observations?
-2. At what hours do stock-out events start most frequently?
-3. Which SKUs experience repeated stock-outs or long observed outage durations?
-4. Which product categories contribute most to stock-out observations and duration?
-5. How do replenishment request intervals differ across store-SKU pairs?
-6. Which stores appear healthier on stock-out and reorder indicators?
-7. Are storage-capacity utilization values reliable enough to guide operational decisions?
-
-## Selected observations
-
-The dashboard and accompanying analysis highlight the following patterns in the supplied project data:
-
-- New Town, Jadavpur, and Rajarhat appear among the highest stock-out-observation stores.
-- The hourly distribution shows a pronounced evening concentration, including a high count around 22:00.
-- Dairy and Fresh Produce are prominent in category-level stock-out observations and duration.
-- Mother Dairy Toned Milk 500ml, Apple Royal Gala 4 pcs, and Green Chilli 100g appear among the high-risk products in the dashboard analysis.
-- Some calculated storage-utilization values exceed 100%; these should be treated as a data-definition or unit-validation issue, not as proof of physical over-capacity.
-
-These are descriptive findings from the project model. They should not be interpreted as causal conclusions without further testing.
-
-## Analytical method and data-quality controls
-
-The analysis keeps the grains of the underlying facts separate:
-
-- **Inventory snapshots** are used for stock-out observations and below-reorder-point percentages.
-- **Stock-out events** are used for event counts and observed outage-duration metrics.
-- **Replenishment requests** are used for request cadence and supplier fill-rate metrics.
-- **Order items** are used for product demand context where the necessary time relationship is available.
-
-Important distinctions:
-
-- A snapshot-level stock-out observation is not necessarily a unique stock-out incident.
-- Time between replenishment requests is not the same as supplier delivery lead time.
-- Fact tables should be aggregated to the required grain before joining, to avoid row multiplication.
-- Utilization above 100% requires validation of numerator/denominator units and capacity definitions.
-
-## Repository structure
-
-```text
-.
-├── Data/
-│   └── README.md
-├── PowerBI/
-│   ├── DARK_STORE_OPERATIONS_INTELLIGENCE_Dashboard.pbix
-│   └── README.md
-├── Report/
-│   └── Blinkit_Dark_Store_Operations_Report.pdf
-├── SQL/
-│   ├── SQ1_highest_store_stockouts.sql
-│   ├── SQ2_frequently_stocked_out_skus.sql
-│   ├── SQ3_category_stockouts.sql
-│   └── SQ4_healthy_inventory_stores.sql
-└── README.md
-```
-
-## Reproducibility and limitations
-
-- The PBIX report and SQL scripts are included; the underlying raw source tables are not published in this repository.
-- The SQL scripts are documented against the schema in [Data/README.md](Data/README.md). Run them against a database with matching table and column names before treating their results as independently reproduced.
-- The SQL scripts have not been represented as independently executed or validated against a publicly available database dump.
-- Dashboard visuals and measures may use model-specific transformations. Review the PBIX model and measure definitions when reconciling results with SQL output.
-- Screenshots are not currently committed in this repository; the PBIX remains the source of the dashboard views.
-
-## Tools
-
-**Power BI Desktop · MySQL 8.0 · SQL · DAX · Data Modeling · Operations Analytics · GitHub**
+Power BI Desktop, DAX, MySQL, SQL and GitHub.
 
 ## Author
 
-**Abhijeet Raj Chaurasiya**  
-[GitHub profile](https://github.com/Abhijeet-Raj-Chaurasiya)
+**Abhijeet Raj Chaurasiya** · [GitHub](https://github.com/Abhijeet-Raj-Chaurasiya)
